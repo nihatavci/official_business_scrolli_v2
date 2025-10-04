@@ -5,6 +5,7 @@ import { useState, useEffect } from "react";
 import DynamicBackground from "@/components/DynamicBackground/DynamicBackground";
 import Copy from "@/components/Copy/Copy";
 import BtnLink from "@/components/BtnLink/BtnLink";
+import ClientOnly from "@/components/ClientOnly/ClientOnly";
 
 import { useGSAP } from "@gsap/react";
 import { gsap } from "gsap";
@@ -164,7 +165,9 @@ export default function Home() {
       )}
 
       <section className="hero">
-        <DynamicBackground logoPath="/images/logos/logo_light.png" />
+        <ClientOnly>
+          <DynamicBackground logoPath="/images/logos/logo_light.png" />
+        </ClientOnly>
 
         <div className="hero-content">
           <div className="hero-header">
@@ -172,8 +175,8 @@ export default function Home() {
             <div className="hero-header-col-sm">
               <Copy animateOnScroll={false} delay={showPreloader ? 6.2 : 0.9}>
                 <h3>
-                  Systems thinking and creative execution brought into web
-                  development for consistent outcomes.
+                  Transform your organization with strategic insights, data-driven
+                  research, and media partnerships that drive sustainable growth.
                 </h3>
               </Copy>
             </div>
@@ -182,22 +185,22 @@ export default function Home() {
           <div className="hero-footer">
             <div className="hero-footer-col-lg">
               <Copy animateOnScroll={false} delay={showPreloader ? 6.2 : 0.9}>
-                <p className="sm caps mono">Studios</p>
-                <p className="sm caps mono">Toronto and Copenhagen</p>
+                <p className="sm caps mono">Business Intelligence</p>
+                <p className="sm caps mono">Global Consultancy</p>
               </Copy>
             </div>
             <div className="hero-footer-col-sm">
               <div className="hero-tags">
                 <Copy animateOnScroll={false} delay={showPreloader ? 6.2 : 0.9}>
-                  <p className="sm caps mono">Web Systems</p>
-                  <p className="sm caps mono">Interface Design</p>
-                  <p className="sm caps mono">Creative Development</p>
-                  <p className="sm caps mono">End to End Delivery</p>
+                  <p className="sm caps mono">Market Intelligence</p>
+                  <p className="sm caps mono">Data Analytics</p>
+                  <p className="sm caps mono">Strategic Dashboards</p>
+                  <p className="sm caps mono">Media Partnerships</p>
                 </Copy>
               </div>
 
               <div className="hero-link">
-                <BtnLink route="/contact" label="contact" />
+                <BtnLink route="/contact" label="Schedule Consultation" />
               </div>
             </div>
           </div>

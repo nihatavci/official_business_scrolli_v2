@@ -105,34 +105,34 @@ const page = () => {
       <div className="contact-copy">
         <div className="contact-copy-bio">
           <Copy delay={1}>
-            <p className="caps sm">Wu Wei Studios</p>
-            <p className="caps sm">Toronto / Copenhagen</p>
+            <p className="caps sm">Scrolli LTD</p>
+            <p className="caps sm">Business Intelligence Consultancy</p>
           </Copy>
         </div>
 
         <div className="contact-copy-tags">
           <Copy delay={1.15}>
-            <p className="caps sm">Web Systems</p>
-            <p className="caps sm">Interface Design</p>
-            <p className="caps sm">Creative Development</p>
-            <p className="caps sm">End To End Delivery</p>
+            <p className="caps sm">Market Intelligence</p>
+            <p className="caps sm">Data Analytics</p>
+            <p className="caps sm">Strategic Dashboards</p>
+            <p className="caps sm">Media Partnerships</p>
           </Copy>
         </div>
 
         <div className="contact-copy-addresses">
           <div className="contact-address">
             <Copy delay={1.3}>
-              <p className="caps sm">Toronto</p>
-              <p className="caps sm">Studio 302, Richmond St W</p>
-              <p className="caps sm">M5V 3A8</p>
+              <p className="caps sm">Email</p>
+              <p className="caps sm">info@scrolli.com</p>
+              <p className="caps sm">Global Consultancy</p>
             </Copy>
           </div>
 
           <div className="contact-address">
             <Copy delay={1.45}>
-              <p className="caps sm">Copenhagen</p>
-              <p className="caps sm">Unit 02 Refshalevej 167A</p>
-              <p className="caps sm">1432 KØBENHAVN K</p>
+              <p className="caps sm">Website</p>
+              <p className="caps sm">scrolli.com</p>
+              <p className="caps sm">Founded 2024</p>
             </Copy>
           </div>
         </div>
@@ -140,13 +140,13 @@ const page = () => {
         <div className="contact-copy-links">
           <Copy delay={1.6}>
             <a href="/studio" onClick={(e) => handleNavigation(e, "/studio")}>
-              <p className="caps sm">Studio Overview</p>
+              <p className="caps sm">About Us</p>
             </a>
             <a href="/archive" onClick={(e) => handleNavigation(e, "/archive")}>
-              <p className="caps sm">Project Archive</p>
+              <p className="caps sm">Our Services</p>
             </a>
             <a href="/work" onClick={(e) => handleNavigation(e, "/work")}>
-              <p className="caps sm">Selected Work</p>
+              <p className="caps sm">Case Studies</p>
             </a>
           </Copy>
         </div>
@@ -156,14 +156,14 @@ const page = () => {
         <div className="fc-col-lg">
           <div className="footer-text">
             <div className="footer-text-content">
-              <p className="sm caps">Developed by Codegrid</p>
+              <p className="sm caps">Schedule Your Consultation</p>
             </div>
           </div>
         </div>
         <div className="fc-col-sm">
           <div className="footer-text">
             <div className="footer-text-content">
-              <p className="sm caps">&copy; 2025 All Rights Reserved</p>
+              <p className="sm caps">&copy; 2025 Scrolli LTD</p>
             </div>
           </div>
         </div>

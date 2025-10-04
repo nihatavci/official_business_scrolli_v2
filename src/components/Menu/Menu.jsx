@@ -369,7 +369,7 @@ const Menu = ({ onMenuStateChange }) => {
                   navigateTo("/");
                 }}
               >
-                <h1>index,</h1>
+                <h1>home,</h1>
               </a>
             </div>
             <div className="revealer">
@@ -380,7 +380,7 @@ const Menu = ({ onMenuStateChange }) => {
                   navigateTo("/work");
                 }}
               >
-                <h1>work,</h1>
+                <h1>case studies,</h1>
               </a>
             </div>
             <div className="revealer">
@@ -391,7 +391,7 @@ const Menu = ({ onMenuStateChange }) => {
                   navigateTo("/studio");
                 }}
               >
-                <h1>studio,</h1>
+                <h1>about us,</h1>
               </a>
             </div>
             <div className="revealer">
@@ -402,7 +402,7 @@ const Menu = ({ onMenuStateChange }) => {
                   navigateTo("/archive");
                 }}
               >
-                <h1>archive,</h1>
+                <h1>services,</h1>
               </a>
             </div>
             <div className="revealer">
@@ -420,7 +420,7 @@ const Menu = ({ onMenuStateChange }) => {
           <div className="menu-footer" ref={menuFooterColsRef}>
             <div className="menu-footer-col">
               <div className="revealer">
-                <p className="sm caps mono">&copy; 2025 All Rights Reserved</p>
+                <p className="sm caps mono">&copy; 2025 Scrolli LTD</p>
               </div>
             </div>
             <div className="menu-footer-col">
@@ -428,21 +428,21 @@ const Menu = ({ onMenuStateChange }) => {
                 <div className="revealer">
                   <a
                     className="sm caps mono"
-                    href="https://www.youtube.com/@codegrid"
+                    href="https://linkedin.com/company/scrolli"
                   >
-                    YouTube
+                    LinkedIn
                   </a>
                 </div>
                 <div className="revealer">
                   <a
                     className="sm caps mono"
-                    href="https://www.instagram.com/codegridweb/"
+                    href="https://github.com/scrolli"
                   >
-                    Instagram
+                    GitHub
                   </a>
                 </div>
                 <div className="revealer">
-                  <a className="sm caps mono" href="https://x.com/codegridweb">
+                  <a className="sm caps mono" href="https://x.com/scrolli">
                     X
                   </a>
                 </div>

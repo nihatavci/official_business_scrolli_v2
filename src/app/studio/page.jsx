@@ -90,7 +90,7 @@ const page = () => {
     <>
       <div className="studio" ref={studioRef}>
         <section className="studio-hero">
-          <h1 className="caps">Wu</h1>
+          <h1 className="caps">Scrolli</h1>
         </section>
 
         <section className="studio-hero-img">
@@ -103,10 +103,10 @@ const page = () => {
           <div className="studio-header-copy">
             <Copy>
               <h2>
-                At Wu Wei Studio, we approach every project with quiet focus.
-                Through close collaboration and considered process, we build
-                digital work that reflects both the needs of our clients and the
-                values of our practice.
+                Scrolli is a leading business intelligence consultancy providing
+                strategic research, market analysis, and media partnerships to
+                drive organizational excellence. We transform complex business
+                challenges into actionable strategic intelligence.
               </h2>
             </Copy>
           </div>
@@ -120,22 +120,23 @@ const page = () => {
             <div className="mission-intro-copy">
               <Copy>
                 <h3>
-                  We are a digital studio dedicated to creating clear and
-                  purposeful online experiences. Our work is rooted in
-                  structure, guided by systems, and shaped through close
-                  collaboration.
+                  We are a business intelligence consultancy dedicated to
+                  transforming organizations with strategic insights, data-driven
+                  research, and media partnerships that drive sustainable growth.
+                  Our work is rooted in analysis, guided by data, and shaped
+                  through strategic collaboration.
                 </h3>
                 <br />
                 <h3>
-                  With a focus on design and development, we build scalable
-                  solutions that reflect quiet precision and long-term value.
-                  Every project is an exercise in restraint, intention, and
-                  technical care.
+                  With a focus on market intelligence and strategic planning, we
+                  build comprehensive solutions that reflect precision and
+                  long-term value. Every project is an exercise in strategic
+                  thinking, data analysis, and business intelligence excellence.
                 </h3>
               </Copy>
 
               <div className="mission-link">
-                <BtnLink route="/work" label="View Work" dark />
+                <BtnLink route="/work" label="View Case Studies" dark />
               </div>
             </div>
           </div>
@@ -146,13 +147,13 @@ const page = () => {
         <section className="recognition">
           <div className="recognition-copy">
             <Copy>
-              <p className="sm caps">(Recognition)</p>
+              <p className="sm caps">(Track Record)</p>
               <br />
               <h2>
-                Our work has been recognized by digital platforms and design
-                communities for its clarity, consistency, and attention to
-                detail. We focus on building systems that go beyond visuals
-                experiences.
+                Our work has been recognized by business communities and industry
+                leaders for its accuracy, strategic value, and attention to
+                detail. We focus on building intelligence systems that go beyond
+                data analysis to deliver actionable insights.
               </h2>
             </Copy>
           </div>

@@ -1,202 +1,150 @@
 "use client";
 import "./archive.css";
-import { useRef, useEffect } from "react";
+import { useRef } from "react";
+
+import Copy from "@/components/Copy/Copy";
+import Footer from "@/components/Footer/Footer";
 
 import gsap from "gsap";
+import { useGSAP } from "@gsap/react";
 
-const Archive = () => {
-  const galleryRef = useRef(null);
-  const dragLayerRef = useRef(null);
-  const containerRef = useRef(null);
+const Services = () => {
+  const servicesRef = useRef(null);
 
-  useEffect(() => {
-    const gallery = galleryRef.current;
-    const dragLayer = dragLayerRef.current;
-
-    const isMobile = window.innerWidth < 1000;
-    const totalRows = isMobile ? 15 : 20;
-    const imagesPerRow = isMobile ? 30 : 60;
-    const totalImages = totalRows * imagesPerRow;
-    const images = [];
-
-    function getRandomHeight(min, max) {
-      return Math.floor(Math.random() * (max - min + 1)) + min;
-    }
-
-    for (let i = 0; i < totalImages; i++) {
-      const img = document.createElement("div");
-      img.className = "img";
-
-      if (isMobile) {
-        img.style.height = `${getRandomHeight(80, 100)}px`;
-        img.style.width = `calc((100% - ${6 * 12}px) / 6)`;
-      } else {
-        img.style.height = `${getRandomHeight(30, 40)}px`;
-        img.style.width = `calc((100% - 236px) / 60)`;
-      }
-
-      const imgElement = document.createElement("img");
-      const randomImageNumber = Math.floor(Math.random() * 50) + 1;
-      imgElement.src = `/images/archive/img${randomImageNumber}.jpeg`;
-      img.appendChild(imgElement);
-
-      gallery.appendChild(img);
-      images.push(img);
-    }
-
-    gsap.to(images, {
-      scale: 1,
-      delay: 1,
-      opacity: 0.3,
-      duration: 0.5,
-      stagger: {
-        amount: isMobile ? 1 : 1,
-        grid: [totalRows, imagesPerRow],
-        from: "random",
-      },
-      ease: "power1.out",
-      onComplete: () => {
-        autoZoomIn();
-      },
-    });
-
-    const autoZoomIn = () => {
-      dragLayer.style.display = "block";
-
-      images.forEach((img, index) => {
-        const rect = img.getBoundingClientRect();
-        const centerX = window.innerWidth / 2;
-        const centerY = window.innerHeight / 2;
-        const distX = (rect.left + rect.width / 2 - centerX) / 100;
-        const distY = (rect.top + rect.height / 2 - centerY) / 100;
-
-        const zoomScale = isMobile ? 2.5 : 5;
-        const zoomDistX = isMobile ? 400 : 1200;
-        const zoomDistY = isMobile ? 400 : 600;
-
-        gsap.to(img, {
-          x: distX * zoomDistX,
-          y: distY * zoomDistY,
-          opacity: 1,
-          scale: zoomScale,
-          duration: 2.5,
-          ease: "power4.inOut",
-        });
+  useGSAP(() => {
+    const serviceItems = servicesRef.current.querySelectorAll(".service-item");
+    
+    serviceItems.forEach((item, index) => {
+      gsap.set(item, { y: 50, opacity: 0 });
+      gsap.to(item, {
+        y: 0,
+        opacity: 1,
+        duration: 0.8,
+        delay: 0.5 + index * 0.1,
+        ease: "power3.out",
       });
-    };
-
-    let isDragging = false;
-    let startX = 0;
-    let startY = 0;
-    let initialX = 0;
-    let initialY = 0;
-    let targetX = 0;
-    let targetY = 0;
-    let currentX = 0;
-    let currentY = 0;
-
-    function lerp(start, end, factor) {
-      return start + (end - start) * factor;
-    }
-
-    function animate() {
-      if (
-        isDragging ||
-        Math.abs(targetX - currentX) > 0.01 ||
-        Math.abs(targetY - currentY) > 0.01
-      ) {
-        currentX = lerp(currentX, targetX, 0.075);
-        currentY = lerp(currentY, targetY, 0.075);
-
-        requestAnimationFrame(() => {
-          gallery.style.transform = `translate3d(${currentX}px, ${currentY}px, 0)`;
-        });
-      }
-      requestAnimationFrame(animate);
-    }
-    animate();
-
-    function handleDragStart(e) {
-      e.preventDefault();
-      isDragging = true;
-      dragLayer.classList.add("active");
-
-      startX = e.type === "mousedown" ? e.pageX : e.touches[0].pageX;
-      startY = e.type === "mousedown" ? e.pageY : e.touches[0].pageY;
-
-      const transform = window.getComputedStyle(gallery).transform;
-      const matrix = new DOMMatrix(transform);
-      initialX = matrix.m41;
-      initialY = matrix.m42;
-
-      currentX = initialX;
-      currentY = initialY;
-      targetX = initialX;
-      targetY = initialY;
-
-      if (e.type === "mousedown") {
-        document.addEventListener("mousemove", handleDragMove, {
-          passive: false,
-        });
-        document.addEventListener("mouseup", handleDragEnd);
-      } else {
-        document.addEventListener("touchmove", handleDragMove, {
-          passive: false,
-        });
-        document.addEventListener("touchend", handleDragEnd);
-      }
-    }
-
-    function handleDragMove(e) {
-      if (!isDragging) return;
-      e.preventDefault();
-
-      const currentPositionX =
-        e.type === "mousemove" ? e.pageX : e.touches[0].pageX;
-      const currentPositionY =
-        e.type === "mousemove" ? e.pageY : e.touches[0].pageY;
-
-      const deltaX = currentPositionX - startX;
-      const deltaY = currentPositionY - startY;
-
-      targetX = initialX + deltaX;
-      targetY = initialY + deltaY;
-    }
-
-    function handleDragEnd() {
-      isDragging = false;
-      dragLayer.classList.remove("active");
-
-      document.removeEventListener("mousemove", handleDragMove);
-      document.removeEventListener("touchmove", handleDragMove);
-      document.removeEventListener("mouseup", handleDragEnd);
-      document.removeEventListener("touchend", handleDragEnd);
-    }
-
-    dragLayer.addEventListener("mousedown", handleDragStart);
-    dragLayer.addEventListener("touchstart", handleDragStart, {
-      passive: false,
     });
-
-    return () => {
-      dragLayer.removeEventListener("mousedown", handleDragStart);
-      dragLayer.removeEventListener("touchstart", handleDragStart);
-
-      if (gallery) {
-        gallery.innerHTML = "";
-      }
-    };
-  }, []);
+  }, { scope: servicesRef });
 
   return (
-    <div className="archive-page">
-      <div ref={dragLayerRef} id="drag-layer"></div>
-
-      <div className="container" ref={containerRef}>
-        <div className="gallery" ref={galleryRef}></div>
+    <div className="services-page" ref={servicesRef}>
+      <div className="services-hero">
+        <Copy delay={0.5}>
+          <h1 className="caps">Our Services</h1>
+        </Copy>
       </div>
+
+      <div className="services-content">
+        <div className="service-item">
+          <Copy delay={0.6}>
+            <h2>Market Intelligence</h2>
+            <p>
+              Deep-dive market analysis and competitive intelligence to identify
+              opportunities and strategic positioning recommendations for your
+              organization.
+            </p>
+            <ul>
+              <li>Strategic positioning recommendations</li>
+              <li>Market opportunity identification</li>
+              <li>Industry trend analysis</li>
+              <li>Competitive landscape mapping</li>
+            </ul>
+          </Copy>
+        </div>
+
+        <div className="service-item">
+          <Copy delay={0.7}>
+            <h2>Data Analytics</h2>
+            <p>
+              Advanced analytics and business intelligence solutions that
+              transform raw data into actionable insights for strategic
+              decision-making.
+            </p>
+            <ul>
+              <li>Advanced analytics solutions</li>
+              <li>Data-driven insights</li>
+              <li>Performance monitoring and optimization</li>
+              <li>Custom dashboard development</li>
+            </ul>
+          </Copy>
+        </div>
+
+        <div className="service-item">
+          <Copy delay={0.8}>
+            <h2>Strategic Dashboards</h2>
+            <p>
+              Real-time insights and performance monitoring platforms that
+              provide executive-level intelligence for informed decision-making.
+            </p>
+            <ul>
+              <li>Real-time insights and monitoring</li>
+              <li>Strategic initiative tracking</li>
+              <li>KPI monitoring and reporting</li>
+              <li>Executive-level intelligence platforms</li>
+            </ul>
+          </Copy>
+        </div>
+
+        <div className="service-item">
+          <Copy delay={0.9}>
+            <h2>Media Partnerships</h2>
+            <p>
+              Strategic media partnerships and thought leadership development
+              to build industry recognition and credibility for your organization.
+            </p>
+            <ul>
+              <li>Strategic media partnerships</li>
+              <li>Industry recognition and credibility building</li>
+              <li>Content strategy and positioning</li>
+              <li>Thought leadership platform development</li>
+            </ul>
+          </Copy>
+        </div>
+      </div>
+
+      <div className="services-process">
+        <Copy delay={1.0}>
+          <h2>Our Strategic Process</h2>
+        </Copy>
+        
+        <div className="process-steps">
+          <div className="process-step">
+            <Copy delay={1.1}>
+              <h3>1. Discovery & Analysis</h3>
+              <p>Comprehensive analysis of your business landscape, challenges, and opportunities.</p>
+              <span className="duration">1-2 weeks</span>
+            </Copy>
+          </div>
+
+          <div className="process-step">
+            <Copy delay={1.2}>
+              <h3>2. Intelligence Gathering</h3>
+              <p>Advanced research and data collection using cutting-edge methodologies.</p>
+              <span className="duration">2-3 weeks</span>
+            </Copy>
+          </div>
+
+          <div className="process-step">
+            <Copy delay={1.3}>
+              <h3>3. Strategic Planning</h3>
+              <p>Development of actionable strategies and recommendations tailored to your goals.</p>
+              <span className="duration">1-2 weeks</span>
+            </Copy>
+          </div>
+
+          <div className="process-step">
+            <Copy delay={1.4}>
+              <h3>4. Implementation & Monitoring</h3>
+              <p>Support for strategy implementation with ongoing monitoring and optimization.</p>
+              <span className="duration">Ongoing</span>
+            </Copy>
+          </div>
+        </div>
+      </div>
+
+      <Footer />
     </div>
   );
 };
 
-export default Archive;
+export default Services;
